@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  
+<style>
+
+    /*ROOT VARIABLES*/
+    :root{
+      --red-deep:#8B0000;
+      --red-core:#C0392B;
+      --red-vivid:#E74C3C;
+      --red-light:#FADBD8;
+      --red-xlight:#FEF5F4;
+
+      --gold:#D4A843;
+      --gold-light:#F9EFD7;
+
+      --cream:#FDF6EE;
+      --white:#FFFFFF;
+
+      --text-dark:#1A0A0A;
+      --text-mid:#4A2020;
+      --text-soft:#8B5E5E;
+
+      --border:#EDD8D4;
+
+      --shadow-sm:0 2px 8px rgba(139,0,0,.08);
+      --shadow-md:0 6px 24px rgba(139,0,0,.12);
+
+      --sidebar-w:240px;
+      --topbar-h:62px;
+
+      --radius:12px;
+      --radius-lg:18px;
+
+      --transition:all .25s ease;
+    }
+
+    /* DARK MODE*/
+    [data-theme="dark"]{
+      --cream:#1C0D0D;
+      --white:#2A1111;
+
+      --text-dark:#F5E8E8;
+      --text-mid:#D4A4A4;
+      --text-soft:#A07070;
+
+      --border:#3D1A1A;
+
+      --red-xlight:#2A1010;
+      --gold-light:#2A1F0A;
+
+      --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+      --shadow-md:0 6px 24px rgba(0,0,0,.4);
+    }
+
+    /*BASE*/
+    *,
+    *::before,
+    *::after{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      overflow-x:hidden;
+
+      font-family:'DM Sans',sans-serif;
+
+      background:var(--cream);
+      color:var(--text-dark);
+
+      transition:background .3s,color .3s;
+    }
+
+    h1,h2,h3,h4,h5,h6{
+      font-family:'Playfair Display',serif;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    /*SIDEBAR*/
+    #sidebar{
+      position:fixed;
+      top:0;
+      left:0;
+
+      width:var(--sidebar-w);
+      height:100vh;
+
+      background:linear-gradient(
+        175deg,
+        var(--red-deep) 0%,
+        #4A0A0A 100%
+      );
+
+      z-index:1000;
+
+      display:flex;
+      flex-direction:column;
+
+      overflow:hidden;
+
+      transition:transform .3s ease;
+    }
+
+    #sidebar::before{
+      content:'';
+
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+
+    .sidebar-brand{
+      padding:22px 20px 16px;
+
+      border-bottom:1px solid rgba(255,255,255,.1);
+    }
+
+    .sidebar-brand .brand-icon{
+      width:38px;
+      height:38px;
+
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+
+      margin-bottom:8px;
+
+      border-radius:10px;
+
+      background:var(--gold);
+
+      font-size:18px;
+      color:var(--red-deep);
+    }
+
+    .sidebar-brand h6{
+      margin:0;
+
+      line-height:1.3;
+
+      font-size:13px;
+      font-weight:700;
+
+      color:#fff;
+    }
+
+    .sidebar-brand small{
+      color:rgba(255,255,255,.5);
+      font-size:10px;
+    }
+
+    .sidebar-nav{
+      flex:1;
+
+      padding:12px 0;
+
+      overflow-y:auto;
+    }
+
+    .sidebar-nav::-webkit-scrollbar{
+      width:3px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.2);
+      border-radius:2px;
+    }
+
+    .nav-item-custom{
+      padding:0 12px;
+      margin-bottom:2px;
+    }
+
+    .nav-link-custom{
+      width:100%;
+
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+      padding:10px 14px;
+
+      border:none;
+      border-radius:10px;
+
+      background:none;
+
+      text-align:left;
+
+      cursor:pointer;
+
+      color:rgba(255,255,255,.65);
+
+      font-size:13.5px;
+      font-weight:500;
+
+      white-space:nowrap;
+
+      transition:var(--transition);
+    }
+
+    .nav-link-custom i{
+      width:20px;
+      flex-shrink:0;
+
+      font-size:16px;
+    }
+
+    .nav-link-custom:hover{
+      background:rgba(255,255,255,.08);
+      color:#fff;
+    }
+
+    .nav-link-custom.active{
+      background:linear-gradient(
+        135deg,
+        var(--red-vivid),
+        var(--gold)
+      );
+
+      color:#fff;
+
+      font-weight:600;
+
+      box-shadow:0 4px 14px rgba(231,76,60,.4);
+    }
+
+    .sidebar-footer{
+      padding:16px 12px;
+
+      border-top:1px solid rgba(255,255,255,.1);
+    }
+
+    .dark-toggle{
+      width:100%;
+
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+      padding:10px 14px;
+
+      border:none;
+      border-radius:10px;
+
+      background:none;
+
+      cursor:pointer;
+
+      color:rgba(255,255,255,.65);
+
+      font-size:13.5px;
+      font-weight:500;
+
+      transition:var(--transition);
+    }
+
+    .dark-toggle:hover{
+      background:rgba(255,255,255,.08);
+      color:#fff;
+    }
+
+    .dark-toggle i{
+      width:20px;
+      font-size:16px;
+    }
+
+    /*
+      TOPBAR*/
+    #topbar{
+      position:fixed;
+      top:0;
+
+      left:var(--sidebar-w);
+      right:0;
+
+      height:var(--topbar-h);
+
+      z-index:999;
+
+      display:flex;
+      align-items:center;
+      gap:16px;
+
+      padding:0 24px;
+
+      background:var(--white);
+
+      border-bottom:1px solid var(--border);
+
+      transition:background .3s,border-color .3s;
+    }
+
+    .topbar-toggle{
+      display:none;
+
+      padding:4px;
+
+      border:none;
+      border-radius:8px;
+
+      background:none;
+
+      cursor:pointer;
+
+      color:var(--text-soft);
+
+      font-size:20px;
+
+      transition:var(--transition);
+    }
+
+    .topbar-toggle:hover{
+      color:var(--red-core);
+      background:var(--red-xlight);
+    }
+
+    .topbar-title{
+      flex:1;
+
+      font-size:15px;
+      font-weight:700;
+
+      color:var(--text-dark);
+    }
+
+    .topbar-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .topbar-btn{
+      position:relative;
+
+      padding:6px 8px;
+
+      border:none;
+      border-radius:8px;
+
+      background:none;
+
+      cursor:pointer;
+
+      color:var(--text-soft);
+
+      font-size:18px;
+
+      transition:var(--transition);
+    }
+
+    .topbar-btn:hover{
+      color:var(--red-core);
+      background:var(--red-xlight);
+    }
+
+    .badge-notif{
+      position:absolute;
+      top:2px;
+      right:2px;
+
+      width:8px;
+      height:8px;
+
+      border-radius:50%;
+
+      background:var(--red-vivid);
+    }
+
+    .admin-badge{
+      display:flex;
+      align-items:center;
+      gap:8px;
+
+      padding:5px 12px 5px 5px;
+
+      border-radius:20px;
+
+      cursor:pointer;
+
+      background:var(--red-xlight);
+    }
+
+    .admin-avatar{
+      width:30px;
+      height:30px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      border-radius:50%;
+
+      background:linear-gradient(
+        135deg,
+        var(--red-core),
+        var(--red-deep)
+      );
+
+      color:#fff;
+
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .admin-name{
+      font-size:13px;
+      font-weight:600;
+
+      color:var(--text-dark);
+    }
+
+    /*MAIN CONTENT*/
+    #main-content{
+      margin-left:var(--sidebar-w);
+      margin-top:var(--topbar-h);
+
+      min-height:calc(100vh - var(--topbar-h));
+
+      padding:28px;
+
+      transition:margin-left .3s;
+    }
+
+    .page-section{
+      display:none;
+
+      animation:fadeIn .3s ease;
+    }
+
+    .page-section.active{
+      display:block;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(8px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /*SECTION HEADER*/
+    .section-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      margin-bottom:20px;
+    }
+
+    .section-title{
+      font-size:26px;
+      font-weight:700;
+
+      color:var(--text-dark);
+    }
+
+    .section-title span{
+      color:var(--red-core);
+    }
+
+    /* STAT CARD*/
+    .stat-card{
+      position:relative;
+
+      overflow:hidden;
+
+      padding:20px;
+
+      border-radius:var(--radius-lg);
+
+      background:var(--white);
+
+      border:1px solid var(--border);
+
+      box-shadow:var(--shadow-sm);
+
+      transition:var(--transition);
+    }
+
+    .stat-card::after{
+      content:'';
+
+      position:absolute;
+      top:-30px;
+      right:-30px;
+
+      width:100px;
+      height:100px;
+
+      border-radius:50%;
+
+      background:var(--red-xlight);
+
+      opacity:.6;
+    }
+
+    .stat-card:hover{
+      transform:translateY(-2px);
+
+      box-shadow:var(--shadow-md);
+    }
+
+    .stat-card .stat-label{
+      margin-bottom:6px;
+
+      color:var(--text-soft);
+
+      font-size:12px;
+      font-weight:500;
+
+      text-transform:uppercase;
+      letter-spacing:.6px;
+    }
+
+    .stat-card .stat-value{
+      line-height:1;
+
+      font-size:34px;
+      font-weight:700;
+
+      color:var(--text-dark);
+    }
+
+    .stat-card .stat-sub{
+      margin-top:4px;
+
+      color:var(--text-soft);
+
+      font-size:11px;
+    }
+
+    .stat-card .stat-icon{
+      position:absolute;
+      top:20px;
+      right:20px;
+
+      z-index:1;
+
+      width:42px;
+      height:42px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      border-radius:10px;
+
+      font-size:20px;
+    }
+
+    .stat-icon.red{
+      background:var(--red-light);
+      color:var(--red-core);
+    }
+
+    .stat-icon.gold{
+      background:var(--gold-light);
+      color:var(--gold);
+    }
+
+    .stat-icon.green{
+      background:#D5F5E3;
+      color:#1E8449;
+    }
+
+    .stat-icon.orange{
+      background:#FDEBD0;
+      color:#CA6F1E;
+    }
+
+    /*ALERT STOK*/
+    .alert-stok{
+      overflow:hidden;
+
+      border-radius:var(--radius-lg);
+
+      background:var(--white);
+
+      border:1px solid var(--border);
+
+      box-shadow:var(--shadow-sm);
+    }
+
+    .alert-stok-header{
+      display:flex;
+      align-items:center;
+      gap:8px;
+
+      padding:14px 18px;
+
+      border-bottom:1px solid var(--border);
+
+      font-size:14px;
+      font-weight:600;
+
+      color:var(--text-dark);
+    }
+
+    .alert-stok-header i{
+      color:var(--red-vivid);
+    }
+
+    /*TABLE CARD*/
+    .table-card{
+      overflow:hidden;
+
+      border-radius:var(--radius-lg);
+
+      background:var(--white);
+
+      border:1px solid var(--border);
+
+      box-shadow:var(--shadow-sm);
+    }
+
+    .table-card-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+
+      padding:16px 20px;
+
+      border-bottom:1px solid var(--border);
+    }
+
+    .table-card-title{
+      font-size:15px;
+      font-weight:600;
+
+      color:var(--text-dark);
+    }
+
+    .table thead th{
+      padding:12px 14px;
+
+      background:var(--red-xlight);
+
+      border:none;
+
+      color:var(--text-mid);
+
+      font-size:12px;
+      font-weight:600;
+
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .table tbody td{
+      padding:12px 14px;
+
+      border-bottom:1px solid var(--border);
+
+      vertical-align:middle;
+
+      color:var(--text-dark);
+
+      font-size:13.5px;
+    }
+
+    .table tbody tr:last-child td{
+      border-bottom:none;
+    }
+
+    .table tbody tr:hover{
+      background:var(--red-xlight);
+    }
+
+    /*BUTTON*/
+    .btn-outline-red{
+      padding:7px 16px;
+
+      border-radius:10px;
+
+      border:1.5px solid var(--red-core);
+
+      background:transparent;
+
+      cursor:pointer;
+
+      color:var(--red-core);
+
+      font-size:13px;
+      font-weight:600;
+
+      transition:var(--transition);
+    }
+
+    .btn-outline-red:hover{
+      background:var(--red-xlight);
+    }
+
+    /*CHART CARD */
+    .chart-card{
+      padding:20px;
+
+      border-radius:var(--radius-lg);
+
+      background:var(--white);
+
+      border:1px solid var(--border);
+
+      box-shadow:var(--shadow-sm);
+    }
+
+    .chart-card h6{
+      margin-bottom:16px;
+
+      font-size:14px;
+      font-weight:600;
+
+      color:var(--text-dark);
+    }
+
+    /*RESPONSIVE*/
+    @media (max-width:991px){
+
+      #sidebar{
+        transform:translateX(-100%);
+      }
+
+      #sidebar.open{
+        transform:translateX(0);
+      }
+
+      #topbar{
+        left:0;
+      }
+
+      #main-content{
+        margin-left:0;
+      }
+
+      .topbar-toggle{
+        display:flex !important;
+        align-items:center;
+        justify-content:center;
+      }
+
+      .sidebar-overlay{
+        display:none;
+
+        position:fixed;
+        inset:0;
+
+        z-index:999;
+
+        background:rgba(0,0,0,.5);
+      }
+
+      .sidebar-overlay.show{
+        display:block;
+      }
+
+    }
+
+</style>
+
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside id="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">☕</div>
+      <h6>
+        TE.CO Stock<br>
+        Inventory System
+      </h6>
+    </div>
+    <nav class="sidebar-nav">
+
+      <!--Dashboard-->
+      <div class="nav-item-custom">
+        <a href="index.html"
+          class="nav-link-custom active d-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-grid-1x2"></i>
+          <span>Dashboard</span>
+        </a>
+      </div>
+
+      <!--Data Bahan-->
+      <div class="nav-item-custom">
+        <a href="databahan.html"
+          class="nav-link-custom d-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-box-seam"></i>
+          <span>Data Bahan</span>
+        </a>
+      </div>
+
+      <!--Pemakaian Bahan-->
+      <div class="nav-item-custom">
+        <a href="pemakaian.html"
+          class="nav-link-custom d-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-clipboard-check"></i>
+          <span>Pemakaian Bahan</span>
+        </a>
+      </div>
+
+      <!--Riwayat Pemakaian-->
+      <div class="nav-item-custom">
+        <a href="riwayat.html"
+          class="nav-link-custom d-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-clock-history"></i>
+          <span>Riwayat Pemakaian</span>
+        </a>
+      </div>
+
+      <!--Laporan-->
+      <div class="nav-item-custom">
+        <a href="laporan.html"
+          class="nav-link-custom d-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-file-earmark-bar-graph"></i>
+          <span>Laporan</span>
+        </a>
+      </div>
+
+      <!--Prediksi-->
+      <div class="nav-item-custom">
+        <a href="prediksi.html"
+          class="nav-link-custom d-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Prediksi Pemakaian</span>
+        </a>
+      </div>
+
+      <!--About-->
+      <div class="nav-item-custom">
+        <a href="about.html"
+          class="nav-link-custom d-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-info-circle"></i>
+          <span>About</span>
+        </a>
+      </div>
+
+    </nav>
+
+  </aside>
+
+  <!--TOPBAR-->
+  <header id="topbar">
+    <button class="topbar-toggle" id="sidebarToggle">
+      <i class="bi bi-list"></i>
+    </button>
+    <div class="topbar-title">Coffee Stock Inventory System</div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" title="Notifikasi" id="notifBtn">
+        <i class="bi bi-bell"></i>
+        <span class="badge-notif"></span>
+      </button>
+      <div class="admin-badge">
+        <div class="admin-avatar">A</div>
+        <span class="admin-name">Admin</span>
+        <i class="bi bi-chevron-down" style="font-size:10px; color:var(--text-soft);"></i>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-section active">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Dashboard <span>Overview</span></div>
+          <div style="font-size:13px; color:var(--text-soft); margin-top:2px;">Ringkasan stok bahan baku kopi</div>
+        </div>
+        <div style="font-size:13px; color:var(--text-soft);" id="currentDate"></div>
+      </div>
+
+      <!--Stat Cards-->
+      <div class="row g-3 mb-4" id="dashStats">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Total Bahan</div>
+            <div class="stat-value" id="statTotalBahan">0</div>
+            <div class="stat-sub">jenis bahan</div>
+            <div class="stat-icon red"><i class="bi bi-box-seam"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Total Stok</div>
+            <div class="stat-value" id="statTotalStok">0</div>
+            <div class="stat-sub">kg / liter / pcs</div>
+            <div class="stat-icon gold"><i class="bi bi-layers"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Bahan Fresh</div>
+            <div class="stat-value" id="statFresh">0</div>
+            <div class="stat-sub">kondisi baik</div>
+            <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-label">Bahan Lama</div>
+            <div class="stat-value" id="statLama">0</div>
+            <div class="stat-sub">perlu perhatian</div>
+            <div class="stat-icon orange"><i class="bi bi-exclamation-circle"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!--Stok Menipis-->
+        <div class="col-lg-5">
+          <div class="alert-stok">
+            <div class="alert-stok-header">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              Stok Menipis / Kritis
+            </div>
+            <div class="table-responsive">
+              <table class="table mb-0" id="tableStokMenipis">
+                <thead>
+                  <tr>
+                    <th>Nama Bahan</th>
+                    <th>Stok</th>
+                    <th>Satuan</th>
+                    <th>Kondisi</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="p-3 pt-0">
+              <button class="btn-outline-red w-100" onclick="navigateTo('data-bahan')">
+                Lihat Semua <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!--Chart-->
+        <div class="col-lg-7">
+          <div class="chart-card">
+            <h6><i class="bi bi-bar-chart me-2" style="color:var(--red-core);"></i>Grafik Pemakaian Bulanan</h6>
+            <canvas id="chartPemakaian" height="180"></canvas>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="table-card">
+            <div class="table-card-header">
+              <span class="table-card-title"><i class="bi bi-clock-history me-2" style="color:var(--red-core);"></i>Aktivitas Terbaru</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table mb-0" id="tableRecentActivity">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th><th>Bahan</th><th>Jumlah</th><th>Satuan</th><th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
